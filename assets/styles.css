@@ -1,0 +1,52 @@
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.code-scroll-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+pre.code-block {
+  margin: 0;
+  min-width: max-content;
+}
+
+.strip-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.strip-scroll::-webkit-scrollbar,
+.code-scroll-wrap::-webkit-scrollbar {
+  height: 6px;
+}
+
+.strip-scroll::-webkit-scrollbar-thumb,
+.code-scroll-wrap::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+
+.mobile-bottom-nav {
+  min-height: 56px;
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}
+
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.ring-timer-progress {
+  transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease;
+}
