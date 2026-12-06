@@ -774,6 +774,17 @@ function saveGistConfig() {
   saveJson(STORAGE_KEYS.GIST_CONFIG, state.gistConfig);
 }
 
+function formatGistError(status, rawMessage) {
+  const msg = String(rawMessage || "");
+  if (status === 403 || /resource not accessible/i.test(msg)) {
+    return "Token chưa có quyền Gist (403). Hãy tạo Token (classic) và tick quyền 'gist', hoặc nếu dùng Fine-grained token thì bật Account permissions → Gists → Read and write.";
+  }
+  if (status === 401) {
+    return "Token không hợp lệ hoặc đã hết hạn (401). Hãy kiểm tra lại GitHub Token.";
+  }
+  return msg || `HTTP ${status}`;
+}
+
 async function pushProgressToGist() {
   const token = (state.gistConfig.token || "").trim();
   const gistId = (state.gistConfig.gistId || "").trim();
@@ -808,7 +819,7 @@ async function pushProgressToGist() {
     });
     const data = await res.json();
     if (!res.ok) {
-      throw new Error(data?.message || `HTTP ${res.status}`);
+      throw new Error(formatGistError(res.status, data?.message));
     }
     if (isCreate && data.id) {
       state.gistConfig.gistId = data.id;
@@ -848,7 +859,7 @@ async function pullProgressFromGist() {
     const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(gistId)}`, { headers });
     const data = await res.json();
     if (!res.ok) {
-      throw new Error(data?.message || `HTTP ${res.status}`);
+      throw new Error(formatGistError(res.status, data?.message));
     }
     const file = data?.files?.[PROGRESS_GIST_FILENAME] || Object.values(data?.files || {})[0];
     if (!file || !file.content) {
